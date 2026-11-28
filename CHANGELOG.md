@@ -9,20 +9,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] — Payments floor + PlanBilling (2026-11-28)
+
+Composed starter now requires the payments pack and ships a thin plan-subscribe bridge. Stack: **upMVC ^2.7.1**, **saas-pack ^1.1** (lock 1.2.1), **payments-pack ^0.2.2**.
+
 ### Changed
-- **Payments floor required** — `bitshost/upmvc-payments-pack` (`^0.2`) in `require`; `PaymentsServiceProvider` always registered in `packages.php`.
+- **Payments floor required** — `bitshost/upmvc-payments-pack` (`^0.2.2`) in `require`; `PaymentsServiceProvider` always registered in `packages.php`.
 - **Removed** host ad-hoc `Api/Modules/Billing` (Stripe Checkout Session) and hard `stripe/stripe-php` dependency.
-- **Added** thin host `Api/Modules/PlanBilling` — plan subscribe via pack drivers (`/api/billing/checkout`, `/fulfill`, Stripe `/webhook`); activates `tenants.plan_id` only after succeeded payment (or free plan).
+- **Added** thin host `Api/Modules/PlanBilling` — `POST /api/billing/checkout` (`tenant_owner`), `/fulfill` (`platform_admin` only), Stripe `/webhook`; activates `tenants.plan_id` after succeeded payment (or free plan).
 - **Kernel pin** — `bitshost/upmvc: ^2.7.1` (security hardening + Phase 2b regression fixes).
-- **Payments pin** — `bitshost/upmvc-payments-pack: ^0.2.2` (RBAC on PATCH status + safer create API).
-- **`.env.example`** — aligned with kernel (`RATE_LIMIT*`, `TRUSTED_PROXIES`, `TRUST_CF_HEADER`, `CORS_*`, `ROUTE_DEBUG_OUTPUT`); payments keys retained.
-- **PlanBilling hardening (audit SAAS-01…05)** — billing roles; idempotent `plan_fulfilled_at`; refuse suspended; no leak/`raw`; webhook without CORS; CI `composer audit`; `setup.php` CLI + 32-byte keys + `chmod 0600`.
-- **Contra-review §8 (P0/P1)** — `fulfill` **platform_admin only** (breaks self-upgrade via PATCH+fulfill); `BILLING_ALLOWED_DRIVERS` whitelist; atomic `fulfillAndActivate` transaction; webhook business rejects → **200** + reason (no Stripe 72h loop); `NULLIF` on empty metadata JSON.
+- **`.env.example`** — aligned with kernel (`RATE_LIMIT*`, `TRUSTED_PROXIES`, `TRUST_CF_HEADER`, `CORS_*`, `ROUTE_DEBUG_OUTPUT`); `BILLING_ALLOWED_DRIVERS` / payments keys.
+- **PlanBilling hardening** — RBAC; idempotent `plan_fulfilled_at`; refuse suspended; no leak/`raw`; webhook without CORS + 200 on business rejects / 500 on transient DB; atomic `fulfillAndActivate`; CI `composer audit`; `setup.php` CLI + 32-byte keys + `chmod 0600`.
 - Docs / `AGENTS.md` / README aligned: pack owns intents; host owns plan activation only.
 
 ### Notes
 - Migrate after install so payments-pack `001_payments_layer` creates `payment_intents`.
-- Smoke: JWT as owner → `/api/payments/drivers` + `/api/billing/checkout`; `tenant_user` → 403 on checkout/fulfill.
+- Offline path: platform_admin confirms `PATCH /api/payments/{id}/status` then `POST /api/billing/fulfill`.
 
 ## [1.1.1] — Starter CI + PHPStan 2 (2026-11-26)
 
