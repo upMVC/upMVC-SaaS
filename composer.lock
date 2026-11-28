@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f7852c577f7b4f50729e1bd55bf28f5",
+    "content-hash": "79d20ecf89d7f53cd8c4c5bc031a5ca1",
     "packages": [
         {
             "name": "bitshost/upmvc",
-            "version": "2.6.0",
+            "version": "2.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/upMVC/upMVC.git",
-                "reference": "75a8185b06f774830a1d90dc75d93851dc324a9c"
+                "reference": "fd5bf68719f0e2c9e6caa5ebbaa2499836cf057b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/upMVC/upMVC/zipball/75a8185b06f774830a1d90dc75d93851dc324a9c",
-                "reference": "75a8185b06f774830a1d90dc75d93851dc324a9c",
+                "url": "https://api.github.com/repos/upMVC/upMVC/zipball/fd5bf68719f0e2c9e6caa5ebbaa2499836cf057b",
+                "reference": "fd5bf68719f0e2c9e6caa5ebbaa2499836cf057b",
                 "shasum": ""
             },
             "require": {
@@ -26,7 +26,7 @@
             },
             "require-dev": {
                 "gabordemooij/redbean": "^5.7",
-                "phpstan/phpstan": "^1.10",
+                "phpstan/phpstan": "^2.2",
                 "phpunit/phpunit": "^11.0"
             },
             "suggest": {
@@ -53,22 +53,85 @@
             "description": "upMVC. Modular Model View Controller. A modular PHP MVC system with integrated routing for scalable and organized web applications. Built-in Namespace Support. Object-Oriented Programming (OOP).",
             "support": {
                 "issues": "https://github.com/upMVC/upMVC/issues",
-                "source": "https://github.com/upMVC/upMVC/tree/2.6.0"
+                "source": "https://github.com/upMVC/upMVC/tree/2.7.1"
             },
-            "time": "2026-11-02T13:19:20+00:00"
+            "time": "2026-11-28T14:17:01+00:00"
         },
         {
-            "name": "bitshost/upmvc-saas-pack",
-            "version": "v1.2.0",
+            "name": "bitshost/upmvc-payments-pack",
+            "version": "v0.2.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/upMVC/upMVC-SaaS-Pack.git",
-                "reference": "5047612b6abfca783021744827fa5b8988fc6bd0"
+                "url": "https://github.com/upMVC/upMVC-Payments-Pack.git",
+                "reference": "7389d54a92a3ea4fb97dfcba029b6aa725cfa5fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/upMVC/upMVC-SaaS-Pack/zipball/5047612b6abfca783021744827fa5b8988fc6bd0",
-                "reference": "5047612b6abfca783021744827fa5b8988fc6bd0",
+                "url": "https://api.github.com/repos/upMVC/upMVC-Payments-Pack/zipball/7389d54a92a3ea4fb97dfcba029b6aa725cfa5fe",
+                "reference": "7389d54a92a3ea4fb97dfcba029b6aa725cfa5fe",
+                "shasum": ""
+            },
+            "require": {
+                "bitshost/upmvc": "^2.5",
+                "bitshost/upmvc-saas-pack": "^1.1",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.2",
+                "phpunit/phpunit": "^11.0"
+            },
+            "suggest": {
+                "paypal/paypal-server-sdk": "Required only when PAYMENTS_DRIVER=paypal (PayPalGateway — Order/Capture wiring in progress).",
+                "stripe/stripe-php": "Required only when PAYMENTS_DRIVER=stripe (StripeGateway)."
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "App\\Modules\\": "src/Modules/",
+                    "BitsHost\\UpmvcPayments\\": "src/Payments/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Adrian D",
+                    "email": "contact@delvirai.net",
+                    "homepage": "https://upmvc.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Installable payments pack for upMVC SaaS: gateway contracts, tenant-scoped payment records, thin APIs. Pair with bitshost/upmvc-saas-pack for multi-tenant products.",
+            "homepage": "https://upmvc.com",
+            "keywords": [
+                "billing",
+                "module-pack",
+                "multi-tenant",
+                "payments",
+                "saas",
+                "stripe",
+                "upmvc"
+            ],
+            "support": {
+                "issues": "https://github.com/upMVC/upMVC-Payments-Pack/issues",
+                "source": "https://github.com/upMVC/upMVC-Payments-Pack/tree/v0.2.2"
+            },
+            "time": "2026-11-28T14:48:46+00:00"
+        },
+        {
+            "name": "bitshost/upmvc-saas-pack",
+            "version": "v1.2.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/upMVC/upMVC-SaaS-Pack.git",
+                "reference": "6cd8bc7942bcc9c7cd19e45d598d55eba0349930"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/upMVC/upMVC-SaaS-Pack/zipball/6cd8bc7942bcc9c7cd19e45d598d55eba0349930",
+                "reference": "6cd8bc7942bcc9c7cd19e45d598d55eba0349930",
                 "shasum": ""
             },
             "require": {
@@ -77,7 +140,7 @@
                 "phpmailer/phpmailer": "^6.9"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.10",
+                "phpstan/phpstan": "^2.2",
                 "phpunit/phpunit": "^11.0"
             },
             "bin": [
@@ -120,9 +183,9 @@
             ],
             "support": {
                 "issues": "https://github.com/upMVC/upMVC-SaaS-Pack/issues",
-                "source": "https://github.com/upMVC/upMVC-SaaS-Pack/tree/v1.2.0"
+                "source": "https://github.com/upMVC/upMVC-SaaS-Pack/tree/v1.2.1"
             },
-            "time": "2026-11-02T13:25:49+00:00"
+            "time": "2026-11-26T11:29:07+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
@@ -204,68 +267,6 @@
                 }
             ],
             "time": "2025-10-15T16:49:08+00:00"
-        },
-        {
-            "name": "stripe/stripe-php",
-            "version": "v21.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/stripe/stripe-php.git",
-                "reference": "0498d20d0c33490c38df956dd7cef49b3a2ad6f0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/0498d20d0c33490c38df956dd7cef49b3a2ad6f0",
-                "reference": "0498d20d0c33490c38df956dd7cef49b3a2ad6f0",
-                "shasum": ""
-            },
-            "require": {
-                "ext-curl": "*",
-                "ext-json": "*",
-                "ext-mbstring": "*",
-                "php": ">=7.2.0"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "3.94.0",
-                "phpstan/phpstan": "^1.2",
-                "phpunit/phpunit": "^8.0 || ^9.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.0-dev"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "lib/version_check.php"
-                ],
-                "psr-4": {
-                    "Stripe\\": "lib/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Stripe and contributors",
-                    "homepage": "https://github.com/stripe/stripe-php/contributors"
-                }
-            ],
-            "description": "Stripe PHP Library",
-            "homepage": "https://stripe.com/",
-            "keywords": [
-                "api",
-                "payment processing",
-                "stripe"
-            ],
-            "support": {
-                "issues": "https://github.com/stripe/stripe-php/issues",
-                "source": "https://github.com/stripe/stripe-php/tree/v21.0.0"
-            },
-            "time": "2026-07-16T00:34:23+00:00"
         }
     ],
     "packages-dev": [

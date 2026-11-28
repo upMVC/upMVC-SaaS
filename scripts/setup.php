@@ -5,6 +5,13 @@
  * Runs automatically after creating the upMVC-SaaS starter app.
  */
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo "Forbidden\n";
+    exit(1);
+}
+
 $root = dirname(__DIR__);
 
 $green  = "\033[32m";
@@ -30,8 +37,8 @@ if (file_exists($envFile)) {
     $content = file_get_contents($envExample);
 
     // Auto-generate secure random values so the app works on first boot
-    $jwtSecret = bin2hex(random_bytes(32));
-    $appKey    = bin2hex(random_bytes(24));
+    $jwtSecret = bin2hex(random_bytes(32)); // 64 hex
+    $appKey    = bin2hex(random_bytes(32)); // 64 hex (32 bytes)
 
     $content = str_replace(
         'your-random-secret-minimum-32-characters-change-this',
@@ -45,8 +52,9 @@ if (file_exists($envFile)) {
     );
 
     file_put_contents($envFile, $content);
+    @chmod($envFile, 0600);
     echo "  {$green}[ok]{$reset}   src/Etc/.env created\n";
-    echo "         JWT_SECRET and APP_KEY auto-generated\n";
+    echo "         JWT_SECRET and APP_KEY auto-generated (32-byte secrets)\n";
 }
 
 // ── 2. Create required runtime directories ───────────────────────────────────
@@ -77,7 +85,7 @@ echo "  {$cyan}1.{$reset} Edit {$bold}src/Etc/.env{$reset}\n";
 echo "     Set DB_HOST, DB_NAME, DB_USER, DB_PASS and SITE_PATH\n\n";
 echo "  {$cyan}2.{$reset} Install packages (Packagist):\n";
 echo "     {$bold}composer install{$reset}\n\n";
-echo "  {$cyan}3.{$reset} Migrate (kernel → saas-pack 001/002):\n";
+echo "  {$cyan}3.{$reset} Migrate (kernel → saas-pack → payments-pack):\n";
 echo "     {$bold}php vendor/bitshost/upmvc/src/Tools/migrate.php{$reset}\n\n";
 echo "  {$cyan}4.{$reset} Optional pack seed:\n";
 echo "     {$bold}mysql -u root -p your_db < vendor/bitshost/upmvc-saas-pack/database/seed.sql{$reset}\n\n";

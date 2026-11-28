@@ -5,8 +5,8 @@
 ```text
 bitshost/upmvc                 kernel / runtime
 bitshost/upmvc-saas-pack       SaaS modules + Harvest libraries + migrations 001/002
-bitshost/upmvc-payments-pack   optional payments (suggest)
-upMVC-SaaS (this repo)         thin host app
+bitshost/upmvc-payments-pack   payment_intents + drivers (required floor)
+upMVC-SaaS (this repo)         thin host — PlanBilling + your domains
 ```
 
 ## Request flow
@@ -16,7 +16,7 @@ HTTP
   → public/index.php          (defines UPMVC_APP_ROOT)
   → vendor/.../upmvc/src/Etc/Start.php
   → src/Etc/packages.php
-  → BitsHost\UpmvcSaas\SaasServiceProvider
+  → SaasServiceProvider + PaymentsServiceProvider
   → Router + middleware
   → pack or host module controller
 ```
@@ -24,8 +24,9 @@ HTTP
 ## Module loading
 
 ```text
-vendor/bitshost/upmvc-saas-pack/src/Modules   (first)
-src/Modules                                   (last — can override pack routes)
+vendor/bitshost/upmvc-saas-pack/src/Modules      (first)
+vendor/bitshost/upmvc-payments-pack/src/Modules  (with other pack paths)
+src/Modules                                      (last — can override pack routes)
 ```
 
 Domain APIs belong under **`src/Modules/Api/Modules/{Domain}/`** (literal `Modules` segment). Shallower trees are not discovered.
@@ -55,14 +56,16 @@ php vendor/bitshost/upmvc/src/Tools/migrate.php
 
 Order: kernel → pack → app. Optional demo shortcut: `database/demo.sql`. Pack seed: `vendor/bitshost/upmvc-saas-pack/database/seed.sql`.
 
-## Optional payments
+## Payments
 
-```bash
-composer require bitshost/upmvc-payments-pack
-# uncomment PaymentsServiceProvider in packages.php
-```
+Payments pack is a **Composer require** in this starter (`PaymentsServiceProvider` always registered).
 
-Host `src/Modules/Api/Modules/Billing` is a **demo Stripe Checkout** override — prefer the payments pack for new payment-intent work.
+| Layer | Owns |
+|-------|------|
+| payments-pack | `/api/payments*`, drivers (`manual`/`cash`/`bank_transfer`/`stripe`/…), `payment_intents` table |
+| host `PlanBilling` | plan price → create intent via pack → activate `tenants.plan_id` (`/api/billing/checkout\|fulfill\|webhook`) |
+
+Default driver: `PAYMENTS_DRIVER=manual`. For Stripe: `composer require stripe/stripe-php` + `PAYMENTS_DRIVER=stripe`.
 
 ## Helper CLI
 

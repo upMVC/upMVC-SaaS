@@ -5,8 +5,8 @@ Thin **composed** multi-tenant SaaS starter. You do **not** fork the kernel — 
 ```text
 bitshost/upmvc                 → kernel (boot, router, modules, JWT)
 bitshost/upmvc-saas-pack       → tenancy + Harvest ops (mail, notify, audit, MFA, …)
-bitshost/upmvc-payments-pack   → optional payments
-this repo                      → public/, .env, packages.php, your Modules/
+bitshost/upmvc-payments-pack   → payment intents + drivers (required floor)
+this repo                      → public/, .env, packages.php, thin PlanBilling + your domains
 ```
 
 Human setup guide (authoritative N-step):  
@@ -61,9 +61,12 @@ Prefer **migrate** (kernel `users` → pack `001`/`002` Harvest). `database/demo
 // src/Etc/packages.php
 return [
     \BitsHost\UpmvcSaas\SaasServiceProvider::class,
-    // \BitsHost\UpmvcPayments\PaymentsServiceProvider::class,  // after: composer require bitshost/upmvc-payments-pack
+    \BitsHost\UpmvcPayments\PaymentsServiceProvider::class,
 ];
 ```
+
+Pack APIs: `/api/payments*` (drivers, intents, offline status).  
+Host thin bridge: `PlanBilling` — `POST /api/billing/checkout|fulfill|webhook` (plan price → pack charge → activate `tenants.plan_id`).
 
 ## What this app owns
 
@@ -71,7 +74,7 @@ return [
 public/                 front controller (UPMVC_APP_ROOT)
 src/Etc/.env.example    environment template
 src/Etc/packages.php    provider registration
-src/Modules/            optional local domains / overrides (e.g. demo Billing)
+src/Modules/            thin PlanBilling + your domain modules
 scripts/setup.php       create-project helper
 docs/                   starter docs
 AGENTS.md               Cursor / agent compose rules
@@ -92,7 +95,7 @@ Released pins are Packagist (`^2.5` / `^1.1`). For sibling-folder work, add path
 | [upMVC-SaaS-Pack](https://github.com/upMVC/upMVC-SaaS-Pack) | Tenancy + Harvest |
 | [Harvest ops](https://github.com/upMVC/upMVC-SaaS-Pack/blob/master/docs/09-harvest-ops.md) | Mail / notify / dual-unseal |
 | [saas-next](https://github.com/upMVC/upMVC-SaaS-Pack/blob/master/docs/SAAS_NEXT.md) | doctor / init / agent / scaffold |
-| [upMVC-Payments-Pack](https://github.com/upMVC/upMVC-Payments-Pack) | Optional payments |
+| [upMVC-Payments-Pack](https://github.com/upMVC/upMVC-Payments-Pack) | Payments floor (required in this starter) |
 | Structure reference | [myCMMS-PHP](https://github.com/BitsHost/myCMMS-PHP) (layout only — not domain copy) |
 
 ## License
