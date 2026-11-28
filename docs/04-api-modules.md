@@ -126,6 +126,13 @@ Every tenant read/write must filter by `tenant_id`. The framework gives you the 
 "SELECT * FROM bookings"
 ```
 
-## Demo Billing vs payments pack
+## Plan billing (host) vs payments pack
 
-This starter may ship `src/Modules/Api/Modules/Billing` as a **Stripe Checkout demo**. For production payment intents and drivers, require **`bitshost/upmvc-payments-pack`** and register `PaymentsServiceProvider`.
+| Path | Source | Who | Role |
+|------|--------|-----|------|
+| `/api/payments*` | payments-pack | tenant_owner create/show; **platform_admin** PATCH status (offline drivers only) | intents floor |
+| `POST /api/billing/checkout` | host `PlanBilling` | **tenant_owner** | `plan_id` → amount → allowed driver → `payment_intents` (`purpose=plan_subscribe`) |
+| `POST /api/billing/fulfill` | host `PlanBilling` | **platform_admin only** | confirm offline funds → activate plan (never the paying tenant) |
+| `POST /api/billing/webhook` | host `PlanBilling` | Stripe HMAC | succeed + activate once; business rejects → **200** + reason (no 72h retry loop) |
+
+`BILLING_ALLOWED_DRIVERS` (default = `PAYMENTS_DRIVER`) whitelists checkout drivers. Do **not** let tenants `PATCH` their own plan payments to `succeeded`.

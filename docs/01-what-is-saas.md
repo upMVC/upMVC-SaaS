@@ -21,7 +21,7 @@ Your product modules (bookings, assets, invoices, …)
 this starter (public/, .env, packages.php, thin overrides)
         ↓
 upmvc-saas-pack   ← tenancy + Harvest (mail, notify, audit, MFA, i18n, …)
-upmvc-payments-pack (optional)
+upmvc-payments-pack (required floor in this starter)
         ↓
 upmvc             ← routing, modules, JWT middleware, migrate tool
         ↓

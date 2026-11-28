@@ -14,7 +14,7 @@ upMVC-SaaS is a **compose starter**. Patterns that work well (JWT + refresh, sha
 
 **Auth** — JWT for APIs is the pack default. Session-only products can lean on web shells; do not gut JWT if you still expose an API.
 
-**Plans / billing** — plan flags are application-level. For payment *intents* and gateways, use **upmvc-payments-pack**, not another copy of Stripe wiring in every host.
+**Plans / billing** — plan flags and “activate this plan after paid” stay application-level (`PlanBilling`). Payment *intents* and gateways stay in **upmvc-payments-pack** — never another copy of Stripe wiring in the host.
 
 **Web shells** — replace PlatformAdmin / TenantApp with a SPA if you want; keep APIs tenant-scoped.
 

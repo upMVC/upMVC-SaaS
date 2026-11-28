@@ -56,7 +56,7 @@ Built-in server: empty `SITE_PATH`. XAMPP subfolder: set `SITE_PATH` to the publ
 php vendor/bitshost/upmvc/src/Tools/migrate.php
 ```
 
-You get kernel `users` + pack SaaS tables (`001`) + Harvest ops (`002`).
+You get kernel `users` + saas-pack (`001`/`002`) + payments-pack (`payment_intents`).
 
 Optional demo users/tenants from the pack:
 
@@ -92,10 +92,11 @@ php -S localhost:8000 -t public
 // src/Etc/packages.php
 return [
     \BitsHost\UpmvcSaas\SaasServiceProvider::class,
+    \BitsHost\UpmvcPayments\PaymentsServiceProvider::class,
 ];
 ```
 
-If pack routes answer, the compose stack is working.
+Smoke: `GET /api/payments/drivers` (JWT) and `POST /api/billing/checkout` with a `plan_id`. If those answer, the compose stack is working.
 
 ## Next
 

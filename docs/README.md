@@ -1,10 +1,8 @@
 # upMVC-SaaS Starter Documentation
 
 ```text
-upMVC-SaaS = bitshost/upmvc (^2.5) + bitshost/upmvc-saas-pack (^1.1) + thin host
+upMVC-SaaS = bitshost/upmvc (^2.5) + saas-pack (^1.1) + payments-pack (^0.2) + thin host
 ```
-
-Optional later: `bitshost/upmvc-payments-pack`.
 
 This documentation covers the **starter host**. Kernel internals: [upMVC](https://github.com/upMVC/upMVC). Reusable SaaS floor: [upMVC-SaaS-Pack](https://github.com/upMVC/upMVC-SaaS-Pack). Compose how-to: [BUILD_SAAS_APP](https://github.com/upMVC/upMVC/blob/main/docs/BUILD_SAAS_APP.md).
 
@@ -35,13 +33,15 @@ This documentation covers the **starter host**. Kernel internals: [upMVC](https:
 ```text
 public/index.php              UPMVC_APP_ROOT + boot
 src/Etc/.env.example          env template
-src/Etc/packages.php          SaasServiceProvider (+ optional payments)
-src/Modules/…                 your domains / overrides
+src/Etc/packages.php          Saas + Payments providers
+src/Modules/…                 PlanBilling + your domains
 AGENTS.md                     Cursor compose rules
 vendor/bitshost/upmvc
 vendor/bitshost/upmvc-saas-pack
   migrations 001 / 002        SaaS + Harvest tables
   bin/saas-next.php           host helper
+vendor/bitshost/upmvc-payments-pack
+  migration 001               payment_intents
 ```
 
 Prefer **migrate** over copying schema by hand. Seed from the pack when you want demo logins.

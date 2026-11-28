@@ -12,6 +12,10 @@ temp/
 .phpunit.cache/
 coverage/
 
+# Internal audit & planning (private)
+vault/
+/vault/**
+
 .vscode/
 .idea/
 
