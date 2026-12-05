@@ -5,7 +5,7 @@ This app uses **Composer libraries**, not a forked kernel:
 - `bitshost/upmvc` — kernel
 - `bitshost/upmvc-saas-pack` — tenancy + Harvest
 - `bitshost/upmvc-payments-pack` — payment intents + drivers (required floor in this starter)
-- optional later: other packs with `saas-kit.json`
+- optional later (opt-in via Composer `suggest`, not required by default): `bitshost/upmvc-jobs-pack` (DB queue/cron), `bitshost/upmvc-files-pack` (private uploads + signed downloads), `bitshost/upmvc-psr-bridge` (PSR-7/15/17), or other packs with `saas-kit.json`
 
 ## Before coding
 

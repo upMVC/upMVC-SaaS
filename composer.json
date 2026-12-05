@@ -6,12 +6,15 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.3",
-        "bitshost/upmvc": "^2.7.1",
+        "bitshost/upmvc": "^2.8",
         "bitshost/upmvc-saas-pack": "^1.1",
         "bitshost/upmvc-payments-pack": "^0.2.2",
-        "phpmailer/phpmailer": "^6.9"
+        "phpmailer/phpmailer": "^7.4"
     },
     "suggest": {
+        "bitshost/upmvc-jobs-pack": "Optional DB-backed background jobs & cron worker pack (zero Redis required).",
+        "bitshost/upmvc-files-pack": "Optional private file storage, MIME/size policy, and HMAC signed downloads.",
+        "bitshost/upmvc-psr-bridge": "Optional PSR-7 / PSR-15 / PSR-17 HTTP bridge for external middleware.",
         "stripe/stripe-php": "Required only when PAYMENTS_DRIVER=stripe (PaymentIntent + plan webhook).",
         "paypal/paypal-server-sdk": "Optional when PAYMENTS_DRIVER=paypal (pack driver still stubbing Order/Capture)."
     },
